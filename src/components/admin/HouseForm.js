@@ -1,7 +1,7 @@
 'use client'
 import { startTransition, useActionState, useState } from 'react'
 import { saveHouse } from '@/app/admin/actions'
-import { AMENITIES } from '@/lib/amenities'
+import AmenitiesPicker from './AmenitiesPicker'
 import { slugify } from '@/lib/admin/slug'
 import az from '@/dictionaries/az.json'
 import { Card, Field, Notice, inputCls } from './ui'
@@ -94,14 +94,7 @@ export default function HouseForm({ house }) {
       </Card>
 
       <Card title="İmkanlar">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {AMENITIES.map((a) => (
-            <label key={a} className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm ring-1 ring-pine-100 has-[:checked]:bg-pine-50 has-[:checked]:ring-pine-500">
-              <input type="checkbox" name="amenities" value={a} defaultChecked={house?.amenities?.includes(a)} className="accent-pine-700" />
-              {az.amenities[a]}
-            </label>
-          ))}
-        </div>
+        <AmenitiesPicker initial={house?.amenities || []} />
       </Card>
 
       <Card title="Video tur">

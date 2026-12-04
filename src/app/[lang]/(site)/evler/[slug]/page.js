@@ -7,6 +7,7 @@ import { getHouseBySlug, getHouses } from '@/lib/houses'
 import { site, whatsappLink } from '@/lib/site'
 import { isSupabaseConfigured } from '@/lib/supabase/server'
 import { fill, plural } from '@/lib/text'
+import { amenityLabel } from '@/lib/amenities'
 import BookingWidget from '@/components/BookingWidget'
 import Gallery from '@/components/Gallery'
 import PanoramaTour from '@/components/PanoramaTour'
@@ -58,7 +59,7 @@ export default async function HousePage({ params }) {
       numberOfBedrooms: house.bedrooms,
       numberOfBathroomsTotal: house.bathrooms,
       occupancy: { '@type': 'QuantitativeValue', maxValue: house.capacity },
-      amenityFeature: house.amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: dict.amenities[a], value: true })),
+      amenityFeature: house.amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: amenityLabel(a, lang, dict.amenities), value: true })),
       address: { '@type': 'PostalAddress', addressLocality: 'Qusar', addressCountry: 'AZ' },
       ...(hasMap && { geo: { '@type': 'GeoCoordinates', latitude: house.lat, longitude: house.lng } }),
       containedInPlace: { '@type': 'LodgingBusiness', name: site.name, url: site.url, telephone: site.phone },
@@ -155,7 +156,7 @@ export default async function HousePage({ params }) {
               <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {house.amenities.map((a) => (
                   <li key={a} className="flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-medium text-pine-900 ring-1 ring-pine-100">
-                    <span className="text-pine-500" aria-hidden="true">✓</span> {dict.amenities[a] || a}
+                    <span className="text-pine-500" aria-hidden="true">✓</span> {amenityLabel(a, lang, dict.amenities)}
                   </li>
                 ))}
               </ul>

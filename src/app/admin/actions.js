@@ -3,10 +3,23 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { requireAdmin } from '@/lib/admin/auth'
 import { slugify } from '@/lib/admin/slug'
-import { AMENITIES } from '@/lib/amenities'
+import { AMENITIES, CUSTOM_MAX_COUNT, CUSTOM_MAX_LEN, joinCustom, splitCustom } from '@/lib/amenities'
 import { parseISODate } from '@/lib/dates'
 import { youtubeId } from '@/lib/media'
 import { createSessionClient, isSupabaseConfigured } from '@/lib/supabase/server'
+
+// Hazır imkanlar + əl ilə yazılanlar (təmizlənmiş, təkrarsız, sayı və uzunluğu məhdud)
+function cleanAmenities(list) {
+  const known = list.filter((a) => AMENITIES.includes(a))
+  const custom = list
+    .filter((a) => typeof a === 'string' && !AMENITIES.includes(a))
+    .map((a) => {
+      const { az, ru } = splitCustom(a)
+      return joinCustom(az.slice(0, CUSTOM_MAX_LEN), ru.slice(0, CUSTOM_MAX_LEN))
+    })
+    .filter((a) => splitCustom(a).az)
+  return [...new Set([...known, ...custom.slice(0, CUSTOM_MAX_COUNT)])]
+}
 
 // İctimai saytın bütün səhifələri (az və ru) yenilənsin
 function refreshSite() {
@@ -76,7 +89,7 @@ export async function saveHouse(_prev, fd) {
     distance_shahdag_km: num(fd, 'distance_shahdag_km'),
     lat: num(fd, 'lat'),
     lng: num(fd, 'lng'),
-    amenities: fd.getAll('amenities').filter((a) => AMENITIES.includes(a)),
+    amenities: cleanAmenities(fd.getAll('amenities')),
     is_published: fd.get('is_published') === 'on',
     sort_order: num(fd, 'sort_order') ?? 0,
     seo_title_az: optStr(fd, 'seo_title_az'),
