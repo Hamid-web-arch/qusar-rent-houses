@@ -3,11 +3,11 @@ import { InstagramIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons'
 
 export default function Footer({ lang, dict }) {
   return (
-    <footer id="elaqe" className="mt-24 bg-pine-900 text-pine-100">
+    <footer id="elaqe" className="mt-24 bg-forest text-white/85">
       <div className="container-page grid gap-10 py-14 md:grid-cols-2">
         <div>
           <p className="text-lg font-bold text-white">{site.name}</p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-pine-200">{dict.footer.about}</p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">{dict.footer.about}</p>
         </div>
         <div>
           <p className="font-semibold text-white">{dict.footer.contact}</p>
@@ -33,7 +33,7 @@ export default function Footer({ lang, dict }) {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 py-5 text-center text-xs text-pine-200">
+      <div className="border-t border-white/10 py-5 text-center text-xs text-white/60">
         © {new Date().getFullYear()} {site.name}. {dict.footer.rights}
       </div>
     </footer>

@@ -21,12 +21,12 @@ export default function BookingActions({ id, status, note }) {
     <div className="mt-4 border-t border-pine-100 pt-4">
       <div className="flex flex-wrap gap-2">
         {status !== 'confirmed' && (
-          <button type="button" disabled={pending} onClick={() => run(() => setBookingStatus(id, 'confirmed'))} className="btn bg-pine-700 px-4 py-2 text-white hover:bg-pine-900 disabled:opacity-50">
+          <button type="button" disabled={pending} onClick={() => run(() => setBookingStatus(id, 'confirmed'))} className="btn bg-brand px-4 py-2 text-white hover:bg-brand-dark disabled:opacity-50">
             <Check size={16} aria-hidden="true" /> Təsdiqlə (günləri dolu et)
           </button>
         )}
         {status !== 'cancelled' && (
-          <button type="button" disabled={pending} onClick={() => run(() => setBookingStatus(id, 'cancelled'))} className="btn border border-pine-200 bg-white px-4 py-2 text-red-700 hover:bg-red-50 disabled:opacity-50">
+          <button type="button" disabled={pending} onClick={() => run(() => setBookingStatus(id, 'cancelled'))} className="btn border border-pine-200 bg-surface px-4 py-2 text-red-700 hover:bg-red-50 disabled:opacity-50">
             <X size={16} aria-hidden="true" /> Ləğv et
           </button>
         )}
@@ -51,7 +51,7 @@ export default function BookingActions({ id, status, note }) {
             type="button"
             disabled={pending || noteText === note}
             onClick={() => run(async () => { const r = await saveBookingNote(id, noteText); if (!r?.error) setNoteSaved(true); return r })}
-            className="btn shrink-0 border border-pine-200 bg-white px-4 py-2 text-pine-900 disabled:opacity-50"
+            className="btn shrink-0 border border-pine-200 bg-surface px-4 py-2 text-pine-900 disabled:opacity-50"
           >
             {noteSaved ? '✓' : 'Saxla'}
           </button>

@@ -6,7 +6,7 @@ import { Field, inputCls } from './ui'
 export default function LoginForm() {
   const [state, action, pending] = useActionState(signIn, null)
   return (
-    <form action={action} className="space-y-4 rounded-card bg-white p-6 shadow-sm ring-1 ring-pine-100">
+    <form action={action} className="space-y-4 rounded-card bg-surface p-6 shadow-sm ring-1 ring-pine-100">
       <Field label="Email">
         <input name="email" type="email" autoComplete="username" required className={inputCls} />
       </Field>

@@ -3,7 +3,10 @@ import { notFound } from 'next/navigation'
 import { hasLocale, htmlLang, locales, ogLocale } from '@/lib/i18n'
 import { getDictionary } from '@/lib/dictionaries'
 import { site } from '@/lib/site'
+import { themeColors, themeInitScript } from '@/lib/theme'
 import '../globals.css'
+
+export const viewport = { themeColor: themeColors }
 
 // latin-ext: "ə, ğ, ı, ö, ş, ü, ç" hərfləri üçün; cyrillic: rus dili üçün
 const inter = Inter({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--font-inter', display: 'swap' })
@@ -35,7 +38,11 @@ export default async function LangLayout({ children, params }) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
   return (
-    <html lang={htmlLang[lang]} className={inter.variable}>
+    // suppressHydrationWarning: "dark" sinifini brauzerdə skript əlavə edir, server bunu bilmir
+    <html lang={htmlLang[lang]} className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-screen flex-col">{children}</body>
     </html>
   )

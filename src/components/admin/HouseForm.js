@@ -126,7 +126,7 @@ export default function HouseForm({ house }) {
         </Field>
       </Card>
 
-      <details id="seo" className="group rounded-card bg-white shadow-sm ring-1 ring-pine-100">
+      <details id="seo" className="group rounded-card bg-surface shadow-sm ring-1 ring-pine-100">
         <summary className="flex cursor-pointer list-none items-start gap-3 p-5 sm:p-6">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-pine-50 text-pine-700"><Search size={18} aria-hidden="true" /></span>
           <span className="flex-1">
@@ -151,7 +151,7 @@ export default function HouseForm({ house }) {
         </div>
       </details>
 
-      <div className="sticky bottom-0 z-20 -mx-4 flex flex-wrap items-center gap-3 border-t border-pine-100 bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.04)] backdrop-blur sm:mx-0 sm:rounded-card sm:border sm:px-5">
+      <div className="sticky bottom-0 z-20 -mx-4 flex flex-wrap items-center gap-3 border-t border-pine-100 bg-surface/95 px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.04)] backdrop-blur sm:mx-0 sm:rounded-card sm:border sm:px-5">
         <label className={`flex cursor-pointer items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ${published ? 'bg-pine-50 text-pine-700 ring-pine-500' : 'bg-gray-50 text-muted ring-gray-200'}`}>
           <input type="checkbox" name="is_published" checked={published} onChange={(e) => setPublished(e.target.checked)} className="sr-only" />
           {published ? <Eye size={16} aria-hidden="true" /> : <EyeOff size={16} aria-hidden="true" />}

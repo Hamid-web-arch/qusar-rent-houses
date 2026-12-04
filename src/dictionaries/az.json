@@ -14,7 +14,9 @@
     "menu": "Menyunu aç",
     "close": "Menyunu bağla",
     "call": "Zəng et",
-    "language": "Dil"
+    "language": "Dil",
+    "themeDark": "Tünd rejimə keç",
+    "themeLight": "Açıq rejimə keç"
   },
   "hero": {
     "eyebrow": "Qusar · Şahdağ",

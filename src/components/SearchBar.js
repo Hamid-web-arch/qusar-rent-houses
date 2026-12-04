@@ -37,11 +37,11 @@ export default function SearchBar({ lang, t, initial = {} }) {
     router.push(`${localePath(lang, '/evler')}?${q}`)
   }
 
-  const field = 'w-full rounded-xl border border-pine-100 bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-wood-500 focus:ring-2 focus:ring-wood-500/20'
+  const field = 'w-full rounded-xl border border-pine-100 bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-wood-500 focus:ring-2 focus:ring-wood-500/20'
   const label = 'mb-1 block text-xs font-semibold uppercase tracking-wide text-muted'
 
   return (
-    <form onSubmit={submit} className="w-full rounded-2xl bg-white/95 p-3 shadow-xl shadow-black/20 backdrop-blur sm:p-4">
+    <form onSubmit={submit} className="w-full rounded-2xl bg-surface/95 p-3 shadow-xl shadow-black/20 backdrop-blur sm:p-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-[1fr_1fr_0.8fr_auto] md:items-end">
         <label>
           <span className={label}>{t.checkIn}</span>

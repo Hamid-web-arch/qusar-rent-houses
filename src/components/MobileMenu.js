@@ -58,7 +58,7 @@ export default function MobileMenu({ lang, nav, labels, phone, whatsappHref }) {
               aria-label={labels.close}
               tabIndex={-1}
               onClick={close}
-              className="animate-fade-in absolute inset-0 bg-pine-900/40"
+              className="animate-fade-in absolute inset-0 bg-black/50"
             />
             <nav
               id="mobile-menu"
@@ -79,7 +79,7 @@ export default function MobileMenu({ lang, nav, labels, phone, whatsappHref }) {
                 ))}
               </ul>
 
-              <div className="mt-4 flex items-center justify-between rounded-2xl bg-white px-4 py-3 ring-1 ring-pine-100">
+              <div className="mt-4 flex items-center justify-between rounded-2xl bg-surface px-4 py-3 ring-1 ring-pine-100">
                 <span className="text-sm font-medium text-muted">{labels.language}</span>
                 <LanguageSwitcher lang={lang} />
               </div>
@@ -88,7 +88,7 @@ export default function MobileMenu({ lang, nav, labels, phone, whatsappHref }) {
                 <a href={whatsappHref} target="_blank" rel="noopener" onClick={close} className="btn-whatsapp py-3.5 text-base">
                   <WhatsAppIcon width={20} height={20} /> {labels.book}
                 </a>
-                <a href={`tel:${phone.replace(/\s/g, '')}`} className="btn border border-pine-200 bg-white py-3.5 text-base text-pine-900">
+                <a href={`tel:${phone.replace(/\s/g, '')}`} className="btn border border-pine-200 bg-surface py-3.5 text-base text-pine-900">
                   <PhoneIcon /> {labels.call}: {phone}
                 </a>
               </div>

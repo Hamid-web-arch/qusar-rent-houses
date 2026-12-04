@@ -1,7 +1,7 @@
 // Supabase açarları .env.local-da yoxdursa göstərilir
 export default function SetupNotice() {
   return (
-    <div className="rounded-card bg-white p-6 text-sm leading-relaxed shadow-sm ring-1 ring-pine-100">
+    <div className="rounded-card bg-surface p-6 text-sm leading-relaxed shadow-sm ring-1 ring-pine-100">
       <p className="text-base font-bold text-pine-900">Supabase hələ qoşulmayıb</p>
       <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted">
         <li>supabase.com-da layihə yaradın (region: Frankfurt).</li>

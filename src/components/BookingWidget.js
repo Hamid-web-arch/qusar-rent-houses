@@ -69,7 +69,7 @@ export default function BookingWidget({ house, t, lang, canRequest = false }) {
 
   return (
     <>
-      <div id="rezerv" className="scroll-mt-24 rounded-card bg-white p-5 shadow-lg shadow-pine-900/5 ring-1 ring-pine-100">
+      <div id="rezerv" className="scroll-mt-24 rounded-card bg-surface p-5 shadow-lg shadow-pine-900/5 ring-1 ring-pine-100">
         <p>
           {t.house.from && <span className="text-sm text-muted">{t.house.from} </span>}
           <span className="text-3xl font-bold text-wood-600">{house.priceWeekday} ₼</span>
@@ -98,7 +98,7 @@ export default function BookingWidget({ house, t, lang, canRequest = false }) {
               let cls = 'text-pine-900 hover:bg-pine-50'
               if (!enabled) cls = blocked && iso >= today ? 'text-red-300 line-through' : 'text-pine-200'
               if (inRange) cls = 'bg-pine-100 text-pine-900 rounded-none'
-              if (isStart || isEnd) cls = 'bg-pine-700 text-white'
+              if (isStart || isEnd) cls = 'bg-brand text-white'
               return (
                 <button
                   key={iso}
@@ -115,7 +115,7 @@ export default function BookingWidget({ house, t, lang, canRequest = false }) {
             })}
           </div>
           <div className="mt-3 flex items-center gap-4 text-xs text-muted">
-            <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-pine-700" /> {t.booking.selected}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-brand" /> {t.booking.selected}</span>
             <span className="inline-flex items-center gap-1.5"><span className="text-red-300 line-through">12</span> {t.booking.booked}</span>
           </div>
         </div>
@@ -152,7 +152,7 @@ export default function BookingWidget({ house, t, lang, canRequest = false }) {
 
         <label className="mt-4 block">
           <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted">{t.booking.guests}</span>
-          <select value={guests} onChange={(e) => setGuests(Number(e.target.value))} className="w-full rounded-xl border border-pine-100 bg-white px-3 py-2.5 text-sm outline-none focus:border-wood-500">
+          <select value={guests} onChange={(e) => setGuests(Number(e.target.value))} className="w-full rounded-xl border border-pine-100 bg-surface px-3 py-2.5 text-sm outline-none focus:border-wood-500">
             {Array.from({ length: house.capacity }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>{n} {plural(n, t.house.guestsForms)}</option>
             ))}
@@ -164,7 +164,7 @@ export default function BookingWidget({ house, t, lang, canRequest = false }) {
           <a href={waHref} target="_blank" rel="noopener" className="btn-whatsapp py-3.5 text-base">
             <WhatsAppIcon width={20} height={20} /> {stay ? t.booking.book : t.booking.ask}
           </a>
-          <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="btn border border-pine-200 bg-white py-3 text-pine-900">
+          <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="btn border border-pine-200 bg-surface py-3 text-pine-900">
             <PhoneIcon /> {t.booking.call}
           </a>
         </div>
@@ -182,7 +182,7 @@ export default function BookingWidget({ house, t, lang, canRequest = false }) {
       </div>
 
       {/* Telefon: ekranın aşağısında sabit panel */}
-      <div data-book-bar className="fixed inset-x-0 bottom-0 z-[56] border-t border-pine-100 bg-white/95 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
+      <div data-book-bar className="fixed inset-x-0 bottom-0 z-[56] border-t border-pine-100 bg-surface/95 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
           <div className="min-w-0">
             {stay ? (

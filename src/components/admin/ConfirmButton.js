@@ -12,7 +12,7 @@ export default function ConfirmButton({ action, label, confirmLabel = 'Bəli, si
       <button
         type="button"
         onClick={() => setAsking(true)}
-        className={danger ? 'btn border border-red-200 bg-white px-4 py-2 text-red-700 hover:bg-red-50' : 'text-xs font-semibold text-red-700 hover:underline'}
+        className={danger ? 'btn border border-red-200 bg-surface px-4 py-2 text-red-700 hover:bg-red-50' : 'text-xs font-semibold text-red-700 hover:underline'}
       >
         {label}
       </button>
@@ -25,7 +25,7 @@ export default function ConfirmButton({ action, label, confirmLabel = 'Bəli, si
         type="button"
         disabled={pending}
         onClick={() => start(async () => { const r = await action(); if (r?.error) setError(r.error); else setAsking(false) })}
-        className="rounded-md bg-red-700 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
+        className="rounded-md bg-[#b42318] px-2.5 py-1 font-semibold text-white disabled:opacity-50"
       >
         {pending ? '…' : confirmLabel}
       </button>

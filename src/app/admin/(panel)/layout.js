@@ -3,6 +3,7 @@ import { ExternalLink, LogOut } from 'lucide-react'
 import { requireAdmin } from '@/lib/admin/auth'
 import { signOut } from '@/app/admin/actions'
 import AdminNav from '@/components/admin/AdminNav'
+import ThemeToggle from '@/components/ThemeToggle'
 
 export default async function PanelLayout({ children }) {
   const { supabase, user } = await requireAdmin()
@@ -13,7 +14,7 @@ export default async function PanelLayout({ children }) {
 
   return (
     <div className="lg:grid lg:min-h-screen lg:grid-cols-[240px_1fr] print:block">
-      <aside className="print:hidden sticky top-0 z-30 border-b border-pine-100 bg-white lg:h-screen lg:border-b-0 lg:border-r">
+      <aside className="print:hidden sticky top-0 z-30 border-b border-pine-100 bg-surface lg:h-screen lg:border-b-0 lg:border-r">
         <div className="flex h-14 items-center justify-between gap-3 px-4 lg:h-16 lg:px-5">
           <Link href="/admin" className="flex items-center gap-2 font-bold text-pine-900">
             <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
@@ -22,7 +23,10 @@ export default async function PanelLayout({ children }) {
             </svg>
             Admin
           </Link>
-          <a href="/" target="_blank" className="flex items-center gap-1 text-xs font-semibold text-wood-600 hover:text-wood-500">Sayta bax <ExternalLink size={13} aria-hidden="true" /></a>
+          <div className="flex items-center gap-1">
+            <ThemeToggle labels={{ dark: 'Tünd rejimə keç', light: 'Açıq rejimə keç' }} className="h-9 w-9" />
+            <a href="/" target="_blank" className="flex items-center gap-1 text-xs font-semibold text-wood-600 hover:text-wood-500">Sayta bax <ExternalLink size={13} aria-hidden="true" /></a>
+          </div>
         </div>
         <AdminNav newCount={newCount ?? 0} />
         <div className="hidden border-t border-pine-100 px-5 py-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:block">

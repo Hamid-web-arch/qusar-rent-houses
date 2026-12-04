@@ -84,7 +84,7 @@ export default function ImageManager({ houseId, images: initial }) {
             <li key={img.id} className="group relative overflow-hidden rounded-lg ring-1 ring-pine-100">
               <img src={img.url} alt="" className="aspect-[4/3] w-full object-cover" loading="lazy" />
               {i === 0 && <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-wood-500 px-2 py-0.5 text-xs font-semibold text-white" title="Birinci şəkil siyahıda və Google-da əsas şəkil kimi görünür"><Star size={12} aria-hidden="true" /> Əsas şəkil</span>}
-              <div className="flex items-center justify-between gap-1 bg-white px-2 py-1.5">
+              <div className="flex items-center justify-between gap-1 bg-surface px-2 py-1.5">
                 <span className="flex gap-1">
                   <button type="button" disabled={busy || i === 0} onClick={() => move(i, -1)} aria-label="Əvvələ çək" title="Əvvələ çək" className="grid h-7 w-7 place-items-center rounded-md text-pine-700 hover:bg-pine-50 disabled:opacity-30"><ArrowLeft size={15} aria-hidden="true" /></button>
                   <button type="button" disabled={busy || i === images.length - 1} onClick={() => move(i, 1)} aria-label="Sona çək" title="Sona çək" className="grid h-7 w-7 place-items-center rounded-md text-pine-700 hover:bg-pine-50 disabled:opacity-30"><ArrowRight size={15} aria-hidden="true" /></button>

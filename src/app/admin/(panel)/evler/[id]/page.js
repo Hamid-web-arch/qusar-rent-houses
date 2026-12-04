@@ -65,7 +65,7 @@ export default async function EditHousePage({ params, searchParams }) {
         )}
         <nav aria-label="Bölmələr" className="mt-4 flex gap-2 overflow-x-auto pb-1">
           {SECTIONS.map(([href, label]) => (
-            <a key={href} href={href} className="shrink-0 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-pine-700 ring-1 ring-pine-100 hover:bg-pine-50">{label}</a>
+            <a key={href} href={href} className="shrink-0 rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-pine-700 ring-1 ring-pine-100 hover:bg-pine-50">{label}</a>
           ))}
         </nav>
       </div>

@@ -3,6 +3,7 @@ import { localePath } from '@/lib/i18n'
 import { site, whatsappLink } from '@/lib/site'
 import LanguageSwitcher from './LanguageSwitcher'
 import MobileMenu from './MobileMenu'
+import ThemeToggle from './ThemeToggle'
 import { PhoneIcon, WhatsAppIcon } from './Icons'
 
 export default function Header({ lang, dict }) {
@@ -33,7 +34,8 @@ export default function Header({ lang, dict }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
+          <ThemeToggle labels={{ dark: dict.nav.themeDark, light: dict.nav.themeLight }} />
           <div className="hidden md:block">
             <LanguageSwitcher lang={lang} />
           </div>

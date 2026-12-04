@@ -10,7 +10,7 @@ export const metadata = { title: 'Hesabat' }
 function Stat({ Icon, label, value, hint, tone = 'pine' }) {
   const tones = { pine: 'bg-pine-50 text-pine-700', wood: 'bg-wood-100 text-wood-600' }
   return (
-    <div className="rounded-card bg-white p-4 shadow-sm ring-1 ring-pine-100 print:shadow-none">
+    <div className="rounded-card bg-surface p-4 shadow-sm ring-1 ring-pine-100 print:shadow-none">
       <div className="flex items-center gap-2">
         <span className={`grid h-8 w-8 place-items-center rounded-lg ${tones[tone]}`}><Icon size={17} aria-hidden="true" /></span>
         <span className="text-xs font-semibold text-muted">{label}</span>
@@ -53,13 +53,13 @@ export default async function ReportPage({ searchParams }) {
         description="Seçdiyiniz dövr üçün dolu gecələr, doluluq faizi, təxmini gəlir və sorğular."
         actions={
           <div className="flex flex-wrap gap-2 print:hidden">
-            <a href={dl('xlsx')} className="btn bg-pine-700 px-4 py-2 text-sm text-white hover:bg-pine-900">
+            <a href={dl('xlsx')} className="btn bg-brand px-4 py-2 text-sm text-white hover:bg-brand-dark">
               <FileSpreadsheet size={16} aria-hidden="true" /> Excel
             </a>
-            <a href={dl('csv')} className="btn border border-pine-200 bg-white px-4 py-2 text-sm text-pine-900 hover:bg-pine-50">
+            <a href={dl('csv')} className="btn border border-pine-200 bg-surface px-4 py-2 text-sm text-pine-900 hover:bg-pine-50">
               <FileText size={16} aria-hidden="true" /> CSV
             </a>
-            <PrintButton className="btn border border-pine-200 bg-white px-4 py-2 text-sm text-pine-900 hover:bg-pine-50" />
+            <PrintButton className="btn border border-pine-200 bg-surface px-4 py-2 text-sm text-pine-900 hover:bg-pine-50" />
           </div>
         }
       />
@@ -87,7 +87,7 @@ export default async function ReportPage({ searchParams }) {
             Gəlir “Dolu günlər”dəki tarixlərə və saytdakı qiymətlərə (həftəiçi, həftəsonu, mövsüm) görə hesablanır. Endirim etmisinizsə, real məbləğ fərqli ola bilər.
           </p>
 
-          <section className="rounded-card bg-white p-4 shadow-sm ring-1 ring-pine-100 sm:p-5 print:break-inside-avoid print:shadow-none">
+          <section className="rounded-card bg-surface p-4 shadow-sm ring-1 ring-pine-100 sm:p-5 print:break-inside-avoid print:shadow-none">
             <h3 className="mb-3 font-bold text-pine-900">Evlər üzrə</h3>
             {r.houses.length === 0 ? (
               <p className="text-sm text-muted">Hələ ev əlavə edilməyib.</p>
@@ -112,11 +112,11 @@ export default async function ReportPage({ searchParams }) {
           </section>
 
           {r.days > 1 && (
-            <section className="rounded-card bg-white p-4 shadow-sm ring-1 ring-pine-100 sm:p-5 print:shadow-none">
+            <section className="rounded-card bg-surface p-4 shadow-sm ring-1 ring-pine-100 sm:p-5 print:shadow-none">
               <h3 className="mb-3 font-bold text-pine-900">{p.groupBy === 'month' ? 'Aylar üzrə' : 'Günlər üzrə'}</h3>
               <div className="max-h-[480px] overflow-auto print:max-h-none">
                 <table className="w-full min-w-[520px] text-sm">
-                  <thead className="sticky top-0 border-b border-pine-100 bg-white"><tr><th className={th}>{p.groupBy === 'month' ? 'Ay' : 'Tarix'}</th><th className={th}>Dolu gecə</th><th className={`${th} w-40`}>Doluluq</th><th className={th} title="Həmin gün gələn / çıxıb gedən qonaq sayı">Gələn / gedən</th><th className={`${th} text-right`}>Təxmini gəlir</th></tr></thead>
+                  <thead className="sticky top-0 border-b border-pine-100 bg-surface"><tr><th className={th}>{p.groupBy === 'month' ? 'Ay' : 'Tarix'}</th><th className={th}>Dolu gecə</th><th className={`${th} w-40`}>Doluluq</th><th className={th} title="Həmin gün gələn / çıxıb gedən qonaq sayı">Gələn / gedən</th><th className={`${th} text-right`}>Təxmini gəlir</th></tr></thead>
                   <tbody className="divide-y divide-pine-50">
                     {r.buckets.map((b) => (
                       <tr key={b.key} className={b.nights === 0 ? 'text-muted' : ''}>
@@ -133,7 +133,7 @@ export default async function ReportPage({ searchParams }) {
             </section>
           )}
 
-          <section className="rounded-card bg-white p-4 shadow-sm ring-1 ring-pine-100 sm:p-5 print:shadow-none">
+          <section className="rounded-card bg-surface p-4 shadow-sm ring-1 ring-pine-100 sm:p-5 print:shadow-none">
             <h3 className="mb-3 font-bold text-pine-900">Rezervlər ({r.stays.length})</h3>
             {r.stays.length === 0 ? (
               <p className="text-sm text-muted">Bu dövrdə dolu gün yoxdur.</p>
@@ -159,7 +159,7 @@ export default async function ReportPage({ searchParams }) {
             )}
           </section>
 
-          <section className="rounded-card bg-white p-4 shadow-sm ring-1 ring-pine-100 sm:p-5 print:shadow-none">
+          <section className="rounded-card bg-surface p-4 shadow-sm ring-1 ring-pine-100 sm:p-5 print:shadow-none">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <Inbox size={18} className="text-pine-700" aria-hidden="true" />
               <h3 className="font-bold text-pine-900">Saytdan gələn sorğular ({t.inquiries})</h3>

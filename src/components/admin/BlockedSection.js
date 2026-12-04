@@ -65,7 +65,7 @@ export default function BlockedSection({ houses, blocked }) {
           <Field label="Qeyd" className="col-span-2 sm:col-span-1">
             <input name="note" placeholder="Məs.: Elnur, telefonla" className={inputCls} />
           </Field>
-          <button type="submit" disabled={pending} className="btn col-span-2 bg-pine-700 px-4 py-2 text-white hover:bg-pine-900 disabled:opacity-50 sm:col-span-1">
+          <button type="submit" disabled={pending} className="btn col-span-2 bg-brand px-4 py-2 text-white hover:bg-brand-dark disabled:opacity-50 sm:col-span-1">
             + Dolu et
           </button>
         </div>

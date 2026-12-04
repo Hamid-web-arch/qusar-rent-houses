@@ -22,7 +22,7 @@ export default function AdminNav({ newCount }) {
           href={item.href}
           aria-current={active(item) ? 'page' : undefined}
           className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
-            active(item) ? 'bg-pine-700 text-white' : 'text-pine-700 hover:bg-pine-50'
+            active(item) ? 'bg-brand text-white' : 'text-pine-700 hover:bg-pine-50'
           }`}
         >
           <item.Icon size={18} aria-hidden="true" className="shrink-0" />
@@ -31,7 +31,7 @@ export default function AdminNav({ newCount }) {
             <span className={`hidden text-[11px] font-normal lg:block ${active(item) ? 'text-white/75' : 'text-muted'}`}>{item.hint}</span>
           </span>
           {item.href === '/admin' && newCount > 0 && (
-            <span className={`ml-auto rounded-full px-2 py-0.5 text-xs ${active(item) ? 'bg-white text-pine-700' : 'bg-wood-500 text-white'}`}>
+            <span className={`ml-auto rounded-full px-2 py-0.5 text-xs ${active(item) ? 'bg-surface text-pine-700' : 'bg-wood-500 text-white'}`}>
               {newCount}
             </span>
           )}

@@ -23,7 +23,7 @@ export default async function CalendarPage() {
           <BlockedSection houses={houses} blocked={blocked || []} />
         </Card>
       ) : (
-        <p className="rounded-card bg-white p-6 text-sm text-muted ring-1 ring-pine-100">
+        <p className="rounded-card bg-surface p-6 text-sm text-muted ring-1 ring-pine-100">
           Əvvəlcə <Link href="/admin/evler/yeni" className="font-semibold text-wood-600">ev əlavə edin</Link>.
         </p>
       )}

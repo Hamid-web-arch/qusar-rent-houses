@@ -96,11 +96,11 @@ export default function LocationPicker({ initialLat, initialLng }) {
             className={`${inputCls} pl-9`}
           />
         </div>
-        <button type="button" onClick={() => handle(text)} disabled={!text.trim() || pending} className="btn bg-pine-700 px-4 py-2 text-white hover:bg-pine-900 disabled:opacity-40">
+        <button type="button" onClick={() => handle(text)} disabled={!text.trim() || pending} className="btn bg-brand px-4 py-2 text-white hover:bg-brand-dark disabled:opacity-40">
           {pending ? <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> : <Check size={16} aria-hidden="true" />}
           Tap
         </button>
-        <button type="button" onClick={locate} disabled={locating} className="btn border border-pine-200 bg-white px-4 py-2 text-pine-900 hover:bg-pine-50 disabled:opacity-50" title="Evin yanındasınızsa, telefonun GPS-i ilə">
+        <button type="button" onClick={locate} disabled={locating} className="btn border border-pine-200 bg-surface px-4 py-2 text-pine-900 hover:bg-pine-50 disabled:opacity-50" title="Evin yanındasınızsa, telefonun GPS-i ilə">
           {locating ? <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> : <LocateFixed size={16} aria-hidden="true" />}
           Olduğum yer
         </button>
@@ -123,7 +123,7 @@ export default function LocationPicker({ initialLat, initialLng }) {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-surface px-4 py-2 text-sm">
             <span className="text-muted">Qırmızı nişan evin üstündədirsə, hər şey düzgündür.</span>
             <span className="flex items-center gap-3">
               <a href={`https://www.google.com/maps?q=${coords.lat},${coords.lng}`} target="_blank" rel="noopener" className="flex items-center gap-1 font-semibold text-wood-600 hover:text-wood-500">

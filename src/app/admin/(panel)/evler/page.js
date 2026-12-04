@@ -28,7 +28,7 @@ export default async function AdminHousesPage() {
       {error && <p className="mt-6 rounded-lg bg-red-50 p-4 text-sm text-red-700">Yükləmək alınmadı: {error.message}</p>}
 
       {houses?.length === 0 && (
-        <div className="mt-6 rounded-card bg-white px-6 py-14 text-center ring-1 ring-pine-100">
+        <div className="mt-6 rounded-card bg-surface px-6 py-14 text-center ring-1 ring-pine-100">
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-pine-50 text-pine-700"><House size={26} aria-hidden="true" /></span>
           <p className="mt-3 font-semibold text-pine-900">Hələ ev əlavə edilməyib</p>
           <Link href="/admin/evler/yeni" className="btn-primary mt-5">İlk evi əlavə et</Link>
@@ -39,7 +39,7 @@ export default async function AdminHousesPage() {
         {houses?.map((h) => {
           const cover = [...h.images].sort((a, b) => a.sort_order - b.sort_order)[0]
           return (
-            <li key={h.id} className="flex items-center gap-4 rounded-card bg-white p-3 shadow-sm ring-1 ring-pine-100 sm:p-4">
+            <li key={h.id} className="flex items-center gap-4 rounded-card bg-surface p-3 shadow-sm ring-1 ring-pine-100 sm:p-4">
               <Link href={`/admin/evler/${h.id}`} className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-pine-100 sm:h-20 sm:w-28">
                 {cover ? (
                   <Image src={imageUrl(cover.path)} alt="" fill sizes="112px" className="object-cover" />

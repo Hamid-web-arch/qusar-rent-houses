@@ -12,7 +12,7 @@ export default function HouseCard({ house, lang, t, query = '', stay = null, pri
   const cover = house.images[0]
   const href = localePath(lang, `/evler/${house.slug}`) + query
   return (
-    <article className="group flex flex-col overflow-hidden rounded-card bg-white shadow-sm ring-1 ring-pine-100 transition-shadow hover:shadow-lg">
+    <article className="group flex flex-col overflow-hidden rounded-card bg-surface shadow-sm ring-1 ring-pine-100 transition-shadow hover:shadow-lg">
       <Link href={href} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden="true">
         {cover ? (
           <Image
@@ -27,7 +27,7 @@ export default function HouseCard({ house, lang, t, query = '', stay = null, pri
           <AFrameArt className="h-full w-full" variant={house.type === 'aframe' ? 'night' : 'day'} />
         )}
         <span className="absolute left-3 top-3 flex gap-1.5">
-          <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-pine-900">{t.type[house.type]}</span>
+          <span className="rounded-full bg-surface/90 px-3 py-1 text-xs font-semibold text-pine-900">{t.type[house.type]}</span>
           {house.panoramas?.length > 0 && (
             <span className="rounded-full bg-wood-500 px-2.5 py-1 text-xs font-bold text-white">360°</span>
           )}

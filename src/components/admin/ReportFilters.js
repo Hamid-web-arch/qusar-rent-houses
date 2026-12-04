@@ -36,7 +36,7 @@ export default function ReportFilters({ period }) {
   ]
 
   return (
-    <div className="space-y-4 rounded-card bg-white p-4 shadow-sm ring-1 ring-pine-100 sm:p-5 print:hidden">
+    <div className="space-y-4 rounded-card bg-surface p-4 shadow-sm ring-1 ring-pine-100 sm:p-5 print:hidden">
       <div className="flex flex-wrap gap-1 rounded-xl bg-cream p-1">
         {MODES.map(({ key, label, Icon }) => (
           <button
@@ -44,7 +44,7 @@ export default function ReportFilters({ period }) {
             type="button"
             onClick={() => setMode(key)}
             aria-pressed={mode === key}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${mode === key ? 'bg-pine-700 text-white' : 'text-pine-700 hover:bg-white'}`}
+            className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${mode === key ? 'bg-brand text-white' : 'text-pine-700 hover:bg-surface'}`}
           >
             <Icon size={16} aria-hidden="true" /> {label}
           </button>
@@ -79,7 +79,7 @@ export default function ReportFilters({ period }) {
             </label>
           </>
         )}
-        <button type="submit" className="btn bg-pine-700 px-5 py-2 text-white hover:bg-pine-900">Göstər</button>
+        <button type="submit" className="btn bg-brand px-5 py-2 text-white hover:bg-brand-dark">Göstər</button>
       </form>
 
       <div className="flex flex-wrap items-center gap-2 border-t border-pine-100 pt-3">

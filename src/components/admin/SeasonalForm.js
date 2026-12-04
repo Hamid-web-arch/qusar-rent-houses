@@ -21,7 +21,7 @@ export default function SeasonalForm({ houseId }) {
         <Field label="Gecəlik, ₼">
           <input name="price" type="number" min="0" required className={inputCls} />
         </Field>
-        <button type="submit" disabled={pending} className="btn bg-pine-700 px-4 py-2 text-white hover:bg-pine-900 disabled:opacity-50">
+        <button type="submit" disabled={pending} className="btn bg-brand px-4 py-2 text-white hover:bg-brand-dark disabled:opacity-50">
           + Əlavə et
         </button>
       </div>

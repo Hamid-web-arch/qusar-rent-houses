@@ -58,7 +58,7 @@ export default function HousesExplorer({ houses, lang, t, waHref }) {
   const filtersActive = type !== 'all' || features.length > 0 || guests > 0 || hasDates
   const chip = (active) =>
     `rounded-full px-4 py-2 text-sm font-semibold transition-colors ring-1 ${
-      active ? 'bg-pine-700 text-white ring-pine-700' : 'bg-white text-pine-700 ring-pine-100 hover:ring-pine-200'
+      active ? 'bg-brand text-white ring-brand' : 'bg-surface text-pine-700 ring-pine-100 hover:ring-pine-200'
     }`
 
   return (
@@ -116,11 +116,11 @@ export default function HousesExplorer({ houses, lang, t, waHref }) {
           ))}
         </div>
       ) : (
-        <div className="mt-6 rounded-card bg-white px-6 py-12 text-center ring-1 ring-pine-100">
+        <div className="mt-6 rounded-card bg-surface px-6 py-12 text-center ring-1 ring-pine-100">
           <p className="text-lg font-bold text-pine-900">{t.filters.empty}</p>
           <p className="mt-2 text-muted">{t.filters.emptyHint}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="btn border border-pine-200 bg-white text-pine-900">
+            <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="btn border border-pine-200 bg-surface text-pine-900">
               {t.filters.reset}
             </button>
             <a href={waHref} target="_blank" rel="noopener" className="btn-whatsapp">

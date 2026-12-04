@@ -111,12 +111,12 @@ export default async function HousePage({ params }) {
         {(hasTour || house.videoId) && (
           <div className="absolute right-3 top-3 flex gap-2">
             {hasTour && (
-              <a href="#tur" className="rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-pine-900 shadow-md hover:bg-white">
+              <a href="#tur" className="rounded-full bg-surface/95 px-4 py-2 text-sm font-semibold text-pine-900 shadow-md hover:bg-surface">
                 🔄 {dict.tour.open}
               </a>
             )}
             {house.videoId && (
-              <a href="#video" className="rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-pine-900 shadow-md hover:bg-white">
+              <a href="#video" className="rounded-full bg-surface/95 px-4 py-2 text-sm font-semibold text-pine-900 shadow-md hover:bg-surface">
                 ▶ {dict.tour.video}
               </a>
             )}
@@ -155,7 +155,7 @@ export default async function HousePage({ params }) {
               <h2 className="text-xl font-bold text-pine-900">{dict.houseDetail.amenities}</h2>
               <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {house.amenities.map((a) => (
-                  <li key={a} className="flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-medium text-pine-900 ring-1 ring-pine-100">
+                  <li key={a} className="flex items-center gap-2 rounded-xl bg-surface px-4 py-3 text-sm font-medium text-pine-900 ring-1 ring-pine-100">
                     <span className="text-pine-500" aria-hidden="true">✓</span> {amenityLabel(a, lang, dict.amenities)}
                   </li>
                 ))}
@@ -165,7 +165,7 @@ export default async function HousePage({ params }) {
 
           <section>
             <h2 className="text-xl font-bold text-pine-900">{dict.houseDetail.prices}</h2>
-            <dl className="mt-4 divide-y divide-pine-100 overflow-hidden rounded-xl bg-white ring-1 ring-pine-100">
+            <dl className="mt-4 divide-y divide-pine-100 overflow-hidden rounded-xl bg-surface ring-1 ring-pine-100">
               <div className="flex justify-between px-4 py-3 text-sm">
                 <dt className="text-muted">{dict.houseDetail.weekday}</dt>
                 <dd className="font-bold text-pine-900">{house.priceWeekday} ₼</dd>
@@ -223,7 +223,7 @@ export default async function HousePage({ params }) {
 // JavaScript yüklənənə qədər (və Google üçün) göstərilən sadə qiymət bloku
 function BookingFallback({ house, dict }) {
   return (
-    <div className="rounded-card bg-white p-5 ring-1 ring-pine-100">
+    <div className="rounded-card bg-surface p-5 ring-1 ring-pine-100">
       <p>
         <span className="text-3xl font-bold text-wood-600">{house.priceWeekday} ₼</span>
         <span className="text-muted"> / {dict.house.perNight}</span>

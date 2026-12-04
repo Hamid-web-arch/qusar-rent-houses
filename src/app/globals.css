@@ -1,7 +1,18 @@
 @import "tailwindcss";
 
+/* dark: varianti <html class="dark"> ilə işləsin (sistem ayarı + istifadəçinin seçimi) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ---------- Dizayn sistemi ---------- */
 @theme {
+  /* Kartlar, formalar, panellər (açıqda ağ, tündə tünd yaşıl-boz) */
+  --color-surface: #ffffff;
+  /* Düymə fonu (ağ mətnli): hər iki rejimdə tünd yaşıl */
+  --color-brand: #274636;
+  --color-brand-dark: #16291f;
+  /* Həmişə tünd qalan fon: footer, hero örtüyü, 360° tur */
+  --color-forest: #16291f;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* Meşə yaşılı: əsas rəng */
@@ -29,12 +40,71 @@
   --animate-fade-in: fade-in 200ms ease-out;
   --animate-slide-down: slide-down 250ms ease-out;
 
+  --animate-theme-icon: theme-icon 350ms ease-out;
+  @keyframes theme-icon {
+    from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  }
+
   @keyframes fade-in {
     from { opacity: 0; }
   }
   @keyframes slide-down {
     from { opacity: 0; transform: translateY(-12px); }
   }
+}
+
+/* ---------- Tünd rejim ----------
+   Rənglərin adları eyni qalır, yalnız dəyərləri dəyişir. Ona görə komponentlərdə
+   "dark:" yazmağa ehtiyac yoxdur: text-pine-900 (başlıq) tündə açıq olur, bg-surface tünd olur və s. */
+.dark {
+  color-scheme: dark; /* tarix seçici, scrollbar və s. də tünd olsun */
+
+  --color-cream: #0e1511;
+  --color-surface: #17211b;
+  --color-ink: #e4ebe6;
+  --color-muted: #9ba79f;
+
+  --color-pine-50: #1b2821;
+  --color-pine-100: #2b3f33;
+  --color-pine-200: #35503f;
+  --color-pine-500: #6fa585;
+  --color-pine-700: #a3cdb2;
+  --color-pine-900: #eef5f0;
+
+  --color-brand: #2f5a43;
+  --color-brand-dark: #3a6b51;
+  --color-forest: #0a110d;
+
+  --color-wood-100: #3b2a1b;
+  --color-wood-400: #e0a268;
+  --color-wood-600: #e3a56c;
+
+  --color-red-50: #3a1616;
+  --color-red-200: #6b2a2a;
+  --color-red-300: #b25b5b;
+  --color-red-700: #f3a3a3;
+  --color-red-100: #4a1d1d;
+  --color-gray-50: #1d2621;
+  --color-gray-100: #26302a;
+  --color-gray-200: #39443d;
+  --color-gray-300: #46524a;
+  --color-gray-500: #a3ada6;
+}
+
+/* Tünd rejimdə formaların sahələri kartdan seçilsin (bir az "çökük" fon + aydın çərçivə).
+   Qatsız (unlayered) qayda olduğu üçün bg-surface kimi utility-lərdən üstündür. */
+.dark :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea) {
+  background-color: #0f1813;
+  border-color: #3b5646;
+}
+.dark :where(input, textarea)::placeholder {
+  color: #7d8a82;
+}
+
+/* Rejim dəyişəndə rənglər yumşaq keçsin (amma səhifə ilk açılanda yox) */
+.theme-transition,
+.theme-transition * {
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease !important;
 }
 
 /* Ev səhifəsində telefonda aşağıda rezerv paneli var: ayrıca WhatsApp düyməsi lazım deyil */
@@ -46,7 +116,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
-  .animate-slide-down {
+  .animate-slide-down,
+  .animate-theme-icon {
     animation: none;
   }
 }

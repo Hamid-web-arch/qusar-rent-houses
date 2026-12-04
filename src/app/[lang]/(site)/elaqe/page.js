@@ -20,7 +20,7 @@ export default async function ContactPage({ params }) {
 
   const cards = [
     { icon: WhatsAppIcon, title: c.whatsapp, value: site.phone, action: c.write, href: whatsappLink(dict.whatsappMessage), external: true, accent: 'bg-[#25D366] text-white' },
-    { icon: PhoneIcon, title: c.phone, value: site.phone, action: c.callNow, href: `tel:${site.phone.replace(/\s/g, '')}`, accent: 'bg-pine-700 text-white' },
+    { icon: PhoneIcon, title: c.phone, value: site.phone, action: c.callNow, href: `tel:${site.phone.replace(/\s/g, '')}`, accent: 'bg-brand text-white' },
     { icon: InstagramIcon, title: c.instagram, value: site.instagram.replace(/^https?:\/\/(www\.)?/, ''), action: c.follow, href: site.instagram, external: true, accent: 'bg-wood-500 text-white' },
   ]
 
@@ -35,7 +35,7 @@ export default async function ContactPage({ params }) {
             key={title}
             href={href}
             {...(external && { target: '_blank', rel: 'noopener' })}
-            className="group flex flex-col rounded-card bg-white p-6 ring-1 ring-pine-100 transition-shadow hover:shadow-lg"
+            className="group flex flex-col rounded-card bg-surface p-6 ring-1 ring-pine-100 transition-shadow hover:shadow-lg"
           >
             <span className={`flex h-12 w-12 items-center justify-center rounded-full ${accent}`}>
               <Icon width={22} height={22} />

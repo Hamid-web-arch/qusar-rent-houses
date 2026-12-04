@@ -51,7 +51,7 @@ export default function PanoramaTour({ panoramas, t }) {
 
   return (
     <div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-pine-900 sm:aspect-[16/9]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-forest sm:aspect-[16/9]">
         <div ref={ref} className="absolute inset-0" />
         {!started && (
           <button
@@ -80,7 +80,7 @@ export default function PanoramaTour({ panoramas, t }) {
               aria-selected={i === current}
               onClick={() => { setCurrent(i); setStarted(true) }}
               className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold ring-1 transition-colors ${
-                i === current ? 'bg-pine-700 text-white ring-pine-700' : 'bg-white text-pine-700 ring-pine-100 hover:ring-pine-200'
+                i === current ? 'bg-brand text-white ring-brand' : 'bg-surface text-pine-700 ring-pine-100 hover:ring-pine-200'
               }`}
             >
               {p.title || `${i + 1}`}

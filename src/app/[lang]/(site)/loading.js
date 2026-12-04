@@ -6,7 +6,7 @@ export default function Loading() {
       <div className="mt-3 h-4 w-96 max-w-full rounded bg-pine-100/70" />
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="aspect-[4/5] rounded-card bg-white ring-1 ring-pine-100" />
+          <div key={i} className="aspect-[4/5] rounded-card bg-surface ring-1 ring-pine-100" />
         ))}
       </div>
     </div>

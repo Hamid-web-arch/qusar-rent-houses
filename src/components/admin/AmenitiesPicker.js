@@ -93,7 +93,7 @@ export default function AmenitiesPicker({ initial = [] }) {
         <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
           <input value={newAz} onChange={(e) => setNewAz(e.target.value)} onKeyDown={onEnter} maxLength={CUSTOM_MAX_LEN} placeholder="Adı (AZ), məs. Sauna" aria-label="Yeni imkanın adı (AZ)" className={inputCls} />
           <input value={newRu} onChange={(e) => setNewRu(e.target.value)} onKeyDown={onEnter} maxLength={CUSTOM_MAX_LEN} placeholder="Adı (RU), məs. Сауна" aria-label="Yeni imkanın adı (RU)" className={inputCls} />
-          <button type="button" onClick={add} disabled={!canAdd} className="rounded-lg bg-pine-700 px-4 py-2 text-sm font-semibold text-white hover:bg-pine-900 disabled:cursor-not-allowed disabled:opacity-40">
+          <button type="button" onClick={add} disabled={!canAdd} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40">
             + Əlavə et
           </button>
         </div>
