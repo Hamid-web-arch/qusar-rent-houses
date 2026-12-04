@@ -44,7 +44,7 @@ export async function createBookingRequest(input) {
     message,
     lang,
   })
-  if (error) return { error: 'unavailable' }
+  if (error) return { error: /rate_limited/.test(error.message) ? 'rateLimited' : 'unavailable' }
 
   revalidatePath('/admin', 'layout')
   return { ok: true }

@@ -1,6 +1,7 @@
 -- ============================================================
 -- A-frame Qusar: verilənlər bazası sxemi
 -- Supabase → SQL Editor → bu faylın hamısını yapışdırın → Run
+-- Sonra eyni qayda ilə security.sql faylını da işə salın.
 -- ============================================================
 
 -- ---------- Adminlər ----------

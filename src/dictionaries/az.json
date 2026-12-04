@@ -139,7 +139,8 @@
         "dates": "Tarixləri yenidən seçin.",
         "guests": "Qonaq sayı bu ev üçün uyğun deyil.",
         "taken": "Təəssüf ki, bu tarixlər artıq doludur. Başqa tarix seçin.",
-        "unavailable": "Göndərmək alınmadı. Zəhmət olmasa WhatsApp ilə yazın."
+        "unavailable": "Göndərmək alınmadı. Zəhmət olmasa WhatsApp ilə yazın.",
+        "rateLimited": "Bu nömrədən çox sorğu göndərilib. Zəhmət olmasa bizə WhatsApp ilə yazın və ya zəng edin."
       }
     }
   },
