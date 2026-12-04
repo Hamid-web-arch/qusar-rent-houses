@@ -1,6 +1,7 @@
 'use client'
 import { useState, useTransition } from 'react'
 import { saveBookingNote, setBookingStatus } from '@/app/admin/actions'
+import { Check, RotateCcw, StickyNote, X } from 'lucide-react'
 import { inputCls } from './ui'
 
 export default function BookingActions({ id, status, note }) {
@@ -21,24 +22,24 @@ export default function BookingActions({ id, status, note }) {
       <div className="flex flex-wrap gap-2">
         {status !== 'confirmed' && (
           <button type="button" disabled={pending} onClick={() => run(() => setBookingStatus(id, 'confirmed'))} className="btn bg-pine-700 px-4 py-2 text-white hover:bg-pine-900 disabled:opacity-50">
-            ✓ Təsdiqlə
+            <Check size={16} aria-hidden="true" /> Təsdiqlə (günləri dolu et)
           </button>
         )}
         {status !== 'cancelled' && (
           <button type="button" disabled={pending} onClick={() => run(() => setBookingStatus(id, 'cancelled'))} className="btn border border-pine-200 bg-white px-4 py-2 text-red-700 hover:bg-red-50 disabled:opacity-50">
-            ✕ Ləğv et
+            <X size={16} aria-hidden="true" /> Ləğv et
           </button>
         )}
         {status !== 'new' && (
           <button type="button" disabled={pending} onClick={() => run(() => setBookingStatus(id, 'new'))} className="btn px-4 py-2 text-muted hover:text-pine-900 disabled:opacity-50">
-            Yeniyə qaytar
+            <RotateCcw size={15} aria-hidden="true" /> Yeniyə qaytar
           </button>
         )}
       </div>
       {error && <p role="alert" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
 
       <details className="mt-3" open={Boolean(note)}>
-        <summary className="cursor-pointer text-xs font-semibold text-muted">Qeyd (yalnız siz görürsünüz)</summary>
+        <summary className="flex cursor-pointer items-center gap-1 text-xs font-semibold text-muted"><StickyNote size={14} aria-hidden="true" /> Qeyd (yalnız siz görürsünüz)</summary>
         <div className="mt-2 flex gap-2">
           <input
             value={noteText}

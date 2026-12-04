@@ -16,7 +16,8 @@ export default function AmenitiesPicker({ initial = [] }) {
   const toggle = (a) =>
     setChecked((prev) => {
       const next = new Set(prev)
-      next.has(a) ? next.delete(a) : next.add(a)
+      if (next.has(a)) next.delete(a)
+      else next.add(a)
       return next
     })
 

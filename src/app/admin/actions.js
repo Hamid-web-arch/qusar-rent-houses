@@ -6,6 +6,7 @@ import { slugify } from '@/lib/admin/slug'
 import { AMENITIES, CUSTOM_MAX_COUNT, CUSTOM_MAX_LEN, joinCustom, splitCustom } from '@/lib/amenities'
 import { parseISODate } from '@/lib/dates'
 import { youtubeId } from '@/lib/media'
+import { isShortMapsLink, parseCoords } from '@/lib/admin/geo'
 import { createSessionClient, isSupabaseConfigured } from '@/lib/supabase/server'
 
 // Hazır imkanlar + əl ilə yazılanlar (təmizlənmiş, təkrarsız, sayı və uzunluğu məhdud)
@@ -359,4 +360,39 @@ export async function reorderPanoramas(houseId, orderedIds) {
   if (failed) return { error: failed.error.message }
   refreshSite()
   return { ok: true }
+}
+
+// ---------------- Xəritə ----------------
+
+// Google Maps qısa linkini (maps.app.goo.gl/...) açıb koordinatı tapır.
+// Yalnız Google ünvanlarına gedir (başqa sayta sorğu göndərmək olmasın).
+const MAPS_HOSTS = /^(maps\.app\.goo\.gl|goo\.gl|g\.co|(www\.)?google\.[a-z.]+|maps\.google\.[a-z.]+|consent\.google\.com)$/i
+
+export async function resolveMapsLink(link) {
+  await requireAdmin()
+  const direct = parseCoords(link)
+  if (direct) return direct
+  if (!isShortMapsLink(link)) return { error: 'Bu Google Maps linkinə oxşamır.' }
+
+  let url = String(link).trim()
+  try {
+    for (let hop = 0; hop < 6; hop++) {
+      const u = new URL(url)
+      if (u.protocol !== 'https:' || !MAPS_HOSTS.test(u.hostname)) break
+      const found = parseCoords(url) || parseCoords(u.searchParams.get('continue'))
+      if (found) return found
+      const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const next = res.headers.get('location')
+      if (!next) {
+        const html = (await res.text()).slice(0, 300000)
+        const inPage = parseCoords(html.match(/https:\/\/www\.google\.[a-z.]+\/maps\/[^"'\s]+/)?.[0]) || parseCoords(html.match(/!3d-?\d+\.\d+!4d-?\d+\.\d+/)?.[0])
+        if (inPage) return inPage
+        break
+      }
+      url = new URL(next, url).toString()
+    }
+  } catch {
+    return { error: 'Linki açmaq alınmadı. Google Maps-də yerə sağ klik edib rəqəmləri kopyalayın.' }
+  }
+  return { error: 'Bu linkdə yer tapılmadı. Google Maps-də yerə sağ klik edib rəqəmləri kopyalayın.' }
 }

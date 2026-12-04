@@ -82,3 +82,16 @@
 @utility section-title {
   @apply text-3xl font-bold tracking-tight text-pine-900 sm:text-4xl;
 }
+
+/* Rəqəm sahələrində yuxarı/aşağı oxları gizlət (vahid yazısı — ₼, km — onların altında qalmasın) */
+@layer base {
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}

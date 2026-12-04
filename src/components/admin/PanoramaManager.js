@@ -6,6 +6,7 @@ import { addPanorama, deletePanorama, reorderPanoramas, updatePanorama } from '@
 import { guessFullCircle } from '@/lib/media'
 import PanoramaTour from '@/components/PanoramaTour'
 import az from '@/dictionaries/az.json'
+import { Eye, Rotate3d, Smartphone } from 'lucide-react'
 import ConfirmButton from './ConfirmButton'
 import { inputCls } from './ui'
 
@@ -91,7 +92,7 @@ export default function PanoramaManager({ houseId, panoramas: initial }) {
   return (
     <div className="space-y-4">
       <details className="rounded-lg bg-wood-100/40 p-4 text-sm">
-        <summary className="cursor-pointer font-semibold text-pine-900">📱 Telefonla necə çəkmək olar?</summary>
+        <summary className="flex cursor-pointer items-center gap-2 font-semibold text-pine-900"><Smartphone size={16} aria-hidden="true" /> Telefonla necə çəkmək olar?</summary>
         <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-ink/85">
           <li>Kamerada <b>“Panorama”</b> (iPhone: <b>Pano</b>) rejimini seçin. Android-də <b>“Photo Sphere / 360°”</b> rejimi varsa, o daha yaxşıdır.</li>
           <li>Otağın <b>ortasında</b> dayanın, telefonu <b>dik</b> tutun, işıqları yandırın, pərdələri açın.</li>
@@ -106,7 +107,7 @@ export default function PanoramaManager({ houseId, panoramas: initial }) {
             <li key={p.id} className="flex flex-col gap-3 rounded-lg p-3 ring-1 ring-pine-100 sm:flex-row sm:items-center">
               <button type="button" onClick={() => setPreview(preview === p.id ? null : p.id)} className="relative h-16 w-full shrink-0 overflow-hidden rounded-md sm:w-48" title="Önizlə">
                 <img src={p.url} alt="" className="h-full w-full object-cover" loading="lazy" />
-                <span className="absolute bottom-1 right-1 rounded bg-black/60 px-1.5 text-xs text-white">{preview === p.id ? 'Bağla' : '👁 Önizlə'}</span>
+                <span className="absolute bottom-1 right-1 flex items-center gap-1 rounded bg-black/60 px-1.5 text-xs text-white">{preview === p.id ? 'Bağla' : <><Eye size={12} aria-hidden="true" /> Önizlə</>}</span>
               </button>
               <div className="grid flex-1 grid-cols-2 gap-2">
                 <input defaultValue={p.title_az || ''} placeholder="Otaq adı (AZ)" aria-label="Otaq adı (AZ)" className={inputCls} onBlur={(e) => e.target.value !== (p.title_az || '') && save(p.id, { title_az: e.target.value })} />
@@ -144,7 +145,7 @@ export default function PanoramaManager({ houseId, panoramas: initial }) {
         onDrop={(e) => { e.preventDefault(); if (!busy) upload(e.dataTransfer.files) }}
         className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-pine-200 px-4 py-6 text-center transition-colors hover:border-wood-500 hover:bg-wood-100/30 ${busy ? 'pointer-events-none opacity-60' : ''}`}
       >
-        <span className="text-2xl" aria-hidden="true">🔄</span>
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-pine-50 text-pine-700"><Rotate3d size={22} aria-hidden="true" /></span>
         <span className="mt-1 text-sm font-semibold text-pine-900">
           {progress ? `Yüklənir… ${progress.done} / ${progress.total}` : 'Panorama şəkli seçin'}
         </span>

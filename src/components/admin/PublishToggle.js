@@ -10,6 +10,7 @@ export default function PublishToggle({ id, published }) {
       type="button"
       role="switch"
       aria-checked={on}
+      title={on ? 'Gizlətmək üçün klikləyin' : 'Saytda göstərmək üçün klikləyin'}
       disabled={pending}
       onClick={() => start(async () => { setOn(!on); await setHousePublished(id, !on) })}
       className="flex shrink-0 flex-col items-center gap-1 text-xs font-semibold text-muted"
@@ -17,7 +18,7 @@ export default function PublishToggle({ id, published }) {
       <span className={`relative h-6 w-11 rounded-full transition-colors ${on ? 'bg-pine-500' : 'bg-gray-300'}`}>
         <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} />
       </span>
-      {on ? 'Saytda' : 'Gizli'}
+      {on ? 'Saytda görünür' : 'Gizli'}
     </button>
   )
 }

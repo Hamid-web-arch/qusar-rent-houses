@@ -3,6 +3,7 @@ import { useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { addImages, deleteImage, reorderImages } from '@/app/admin/actions'
+import { ArrowLeft, ArrowRight, Camera, Star } from 'lucide-react'
 import ConfirmButton from './ConfirmButton'
 
 const MAX_SIDE = 2000
@@ -82,11 +83,11 @@ export default function ImageManager({ houseId, images: initial }) {
           {images.map((img, i) => (
             <li key={img.id} className="group relative overflow-hidden rounded-lg ring-1 ring-pine-100">
               <img src={img.url} alt="" className="aspect-[4/3] w-full object-cover" loading="lazy" />
-              {i === 0 && <span className="absolute left-2 top-2 rounded-full bg-wood-500 px-2 py-0.5 text-xs font-semibold text-white">Örtük</span>}
+              {i === 0 && <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-wood-500 px-2 py-0.5 text-xs font-semibold text-white" title="Birinci şəkil siyahıda və Google-da əsas şəkil kimi görünür"><Star size={12} aria-hidden="true" /> Əsas şəkil</span>}
               <div className="flex items-center justify-between gap-1 bg-white px-2 py-1.5">
                 <span className="flex gap-1">
-                  <button type="button" disabled={busy || i === 0} onClick={() => move(i, -1)} aria-label="Sola" className="h-7 w-7 rounded-md text-pine-700 hover:bg-pine-50 disabled:opacity-30">←</button>
-                  <button type="button" disabled={busy || i === images.length - 1} onClick={() => move(i, 1)} aria-label="Sağa" className="h-7 w-7 rounded-md text-pine-700 hover:bg-pine-50 disabled:opacity-30">→</button>
+                  <button type="button" disabled={busy || i === 0} onClick={() => move(i, -1)} aria-label="Əvvələ çək" title="Əvvələ çək" className="grid h-7 w-7 place-items-center rounded-md text-pine-700 hover:bg-pine-50 disabled:opacity-30"><ArrowLeft size={15} aria-hidden="true" /></button>
+                  <button type="button" disabled={busy || i === images.length - 1} onClick={() => move(i, 1)} aria-label="Sona çək" title="Sona çək" className="grid h-7 w-7 place-items-center rounded-md text-pine-700 hover:bg-pine-50 disabled:opacity-30"><ArrowRight size={15} aria-hidden="true" /></button>
                 </span>
                 <ConfirmButton action={deleteImage.bind(null, img.id)} label="Sil" confirmLabel="Sil" />
               </div>
@@ -100,15 +101,15 @@ export default function ImageManager({ houseId, images: initial }) {
         onDrop={(e) => { e.preventDefault(); if (!busy) upload(e.dataTransfer.files) }}
         className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-pine-200 px-4 py-8 text-center transition-colors hover:border-wood-500 hover:bg-wood-100/30 ${busy ? 'pointer-events-none opacity-60' : ''}`}
       >
-        <span className="text-3xl" aria-hidden="true">📷</span>
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-pine-50 text-pine-700"><Camera size={22} aria-hidden="true" /></span>
         <span className="mt-2 text-sm font-semibold text-pine-900">
           {progress ? `Yüklənir… ${progress.done} / ${progress.total}` : 'Şəkil seçin və ya bura sürükləyin'}
         </span>
-        <span className="mt-1 text-xs text-muted">Bir neçəsini birdən seçmək olar. Şəkillər avtomatik kiçildilir.</span>
+        <span className="mt-1 text-xs text-muted">Bir neçəsini birdən seçmək olar. Şəkillər avtomatik kiçildilir. Oxlarla sıranı dəyişin — birinci şəkil əsas şəkildir.</span>
         <input ref={inputRef} type="file" accept="image/*" multiple className="sr-only" disabled={busy} onChange={(e) => upload(e.target.files)} />
       </label>
 
-      {images.length > 1 && <p className="mt-2 text-xs text-muted">Birinci şəkil saytda örtük kimi görünür. Sıranı ← → ilə dəyişin.</p>}
+      {images.length > 1 && <p className="mt-2 text-xs text-muted">Birinci şəkil saytda əsas şəkil kimi görünür. Sıranı şəklin altındakı oxlarla dəyişin.</p>}
       {errors.length > 0 && (
         <ul role="alert" className="mt-3 space-y-1 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
           {errors.map((e) => <li key={e}>{e}</li>)}

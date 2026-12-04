@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { requireAdmin } from '@/lib/admin/auth'
 import { nightsBetween } from '@/lib/dates'
+import { CalendarDays, Clock, House, Inbox, MessageCircle, Moon, Phone } from 'lucide-react'
 import BookingActions from '@/components/admin/BookingActions'
 import { fmtDate } from '@/components/admin/ui'
 
@@ -35,7 +36,7 @@ export default async function BookingsPage({ searchParams }) {
     <div className="mx-auto max-w-4xl">
       <h1 className="text-2xl font-bold text-pine-900">Rezervasiya sorğuları</h1>
       <p className="mt-1 text-sm text-muted">
-        Saytdakı formadan gələn sorğular. Təsdiqlədiyiniz sorğunun günləri təqvimdə avtomatik dolu olur.
+        Müştəri saytda ev səhifəsindən forma göndərəndə burada görünür. Müştəriyə zəng edin və ya WhatsApp-da yazın, razılaşdıqdan sonra “Təsdiqlə” basın — həmin günlər saytda avtomatik dolu olur.
       </p>
 
       <div className="mt-6 flex gap-1 overflow-x-auto rounded-xl bg-white p-1 ring-1 ring-pine-100">
@@ -54,7 +55,7 @@ export default async function BookingsPage({ searchParams }) {
 
       {bookings?.length === 0 && (
         <div className="mt-6 rounded-card bg-white px-6 py-14 text-center ring-1 ring-pine-100">
-          <p className="text-4xl" aria-hidden="true">📭</p>
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-pine-50 text-pine-700"><Inbox size={26} aria-hidden="true" /></span>
           <p className="mt-3 font-semibold text-pine-900">Burada hələ sorğu yoxdur</p>
           <p className="mt-1 text-sm text-muted">Müştəri saytda ev səhifəsindən sorğu göndərəndə burada görünəcək.</p>
         </div>
@@ -69,26 +70,27 @@ export default async function BookingsPage({ searchParams }) {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-lg font-bold text-pine-900">{b.name}</p>
-                  <p className="text-sm text-muted">
-                    {b.house?.name_az ?? 'Ev silinib'} · {b.lang === 'ru' ? '🇷🇺 rusca' : '🇦🇿 azərbaycanca'}
+                  <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-muted">
+                    <span className="flex items-center gap-1"><House size={14} aria-hidden="true" /> {b.house?.name_az ?? 'Ev silinib'}</span>
+                    <span title="Müştəri saytın hansı dilində yazıb">{b.lang === 'ru' ? 'Rusca yazıb' : 'Azərbaycanca yazıb'}</span>
                   </p>
                 </div>
                 <span className={`rounded-full px-3 py-1 text-xs font-semibold ${STATUS[b.status].cls}`}>{STATUS[b.status].label}</span>
               </div>
 
               <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-                <div><dt className="text-xs text-muted">Giriş</dt><dd className="font-semibold">{fmtDate(b.check_in)}</dd></div>
-                <div><dt className="text-xs text-muted">Çıxış</dt><dd className="font-semibold">{fmtDate(b.check_out)}</dd></div>
-                <div><dt className="text-xs text-muted">Gecə / qonaq</dt><dd className="font-semibold">{nights} gecə · {b.guests} nəfər</dd></div>
-                <div><dt className="text-xs text-muted">Göndərilib</dt><dd className="font-semibold">{fmtDate(b.created_at)}</dd></div>
+                <div><dt className="flex items-center gap-1 text-xs text-muted"><CalendarDays size={13} aria-hidden="true" /> Giriş</dt><dd className="font-semibold">{fmtDate(b.check_in)}</dd></div>
+                <div><dt className="flex items-center gap-1 text-xs text-muted"><CalendarDays size={13} aria-hidden="true" /> Çıxış</dt><dd className="font-semibold">{fmtDate(b.check_out)}</dd></div>
+                <div><dt className="flex items-center gap-1 text-xs text-muted"><Moon size={13} aria-hidden="true" /> Gecə / qonaq</dt><dd className="font-semibold">{nights} gecə · {b.guests} nəfər</dd></div>
+                <div><dt className="flex items-center gap-1 text-xs text-muted"><Clock size={13} aria-hidden="true" /> Göndərilib</dt><dd className="font-semibold">{fmtDate(b.created_at)}</dd></div>
               </dl>
 
               {b.message && <p className="mt-4 rounded-lg bg-cream p-3 text-sm text-ink/85">“{b.message}”</p>}
 
               <div className="mt-4 flex flex-wrap gap-2">
-                <a href={`tel:${b.phone}`} className="btn border border-pine-200 bg-white px-4 py-2 text-pine-900">📞 {b.phone}</a>
+                <a href={`tel:${b.phone}`} className="btn border border-pine-200 bg-white px-4 py-2 text-pine-900"><Phone size={15} aria-hidden="true" /> {b.phone}</a>
                 {phoneDigits.length >= 9 && (
-                  <a href={`https://wa.me/${phoneDigits}`} target="_blank" rel="noopener" className="btn-whatsapp px-4 py-2">WhatsApp</a>
+                  <a href={`https://wa.me/${phoneDigits}`} target="_blank" rel="noopener" className="btn-whatsapp px-4 py-2"><MessageCircle size={15} aria-hidden="true" /> WhatsApp</a>
                 )}
               </div>
 
